@@ -1,45 +1,55 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect } from 'react';
+import { View, Text, LogBox ,StyleSheet} from 'react-native';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { AuthProvider } from './src/state/AuthContext';
+import AppNavigator from './src/navigation/AppNavigator';
+import { configureGoogleSignIn } from './src/config/googleConfig';
+LogBox.ignoreLogs(['new NativeEventEmitter']);
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+
+const App = () => {
+  useEffect(() => {
+    console.log('🚀 Initializing Google Sign-In Configuration...');
+    configureGoogleSignIn();
+
+   
+    setTimeout(async () => {
+      try {
+        const cfg = await GoogleSignin.getCurrentConfiguration?.();
+        console.log('✅ Google Signin Configuration at runtime:', cfg);
+      } catch (error) {
+        console.error('⚠️ Error fetching Google Signin configuration:', error);
+      }
+    }, 1500);
+
+    console.log('✅ Google Signin configured (via App initialization)');
+  }, []);
+
+  console.log('🧭 App Component Rendered');
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <AuthProvider>
+      <View style={{ flex: 1 }}>
+        <Text
+          style={{
+            textAlign: 'center',
+            marginTop: 50,
+            fontSize: 18,
+            fontWeight: '600',
+            color: '#333',
+          }}
+        >
+          🔐 Secure Login App
+        </Text>
+
+        
+        <AppNavigator />
+      </View>
+    </AuthProvider>
   );
-}
+};
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;

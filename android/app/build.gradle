@@ -77,14 +77,21 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.secureloginapp"
+    namespace "com.secureloginappv2"
     defaultConfig {
-        applicationId "com.secureloginapp"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
-    }
+    applicationId "com.secureloginappv2"
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+    versionCode 1
+    versionName "1.0"
+
+    // ✅ Correct format:
+   manifestPlaceholders = [
+        appAuthRedirectScheme: 'com.googleusercontent.apps.1010811397193-fvpbi3qu74ovkehdbl3vr45c462for'
+    ]
+}
+
+    
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -110,6 +117,8 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation 'com.google.android.gms:play-services-auth:21.1.0'
+
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

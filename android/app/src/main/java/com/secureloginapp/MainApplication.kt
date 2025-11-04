@@ -1,4 +1,4 @@
-package com.secureloginapp
+package com.secureloginappv2
 
 import android.app.Application
 import com.facebook.react.PackageList
